@@ -56,7 +56,7 @@ In every case the amounts add up exactly: nothing is created or lost by the cont
 
 ## Design notes and limits
 
-- **One schedule per sender and beneficiary pair** until the previous one is fully settled (`PriorVestingNotSettled`).
+- **One schedule per sender and beneficiary pair** until the previous one is fully settled. Creating a second one while the first is still active reverts with `ScheduleAlreadyActive`; while a cancelled schedule still has an unclaimed vested remainder it reverts with `PriorVestingNotSettled`.
 - **The sender can cancel.** Only the unvested part comes back; the vested part always stays claimable by the beneficiary.
 - **No owner, no admin, no upgrade.** Nobody, including the deployer, can move funds out of a schedule.
 - **No yield.** The contract only holds and releases USDC. Locked funds do not earn interest.
